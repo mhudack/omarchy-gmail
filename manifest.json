@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Declutter",
+  "version": "1.6",
+  "description": "Hides Gmail clutter (side menus, Gemini, Studio, chat status, Upgrade button, footer, message button rail), compacts the header, and adds dark compose and conversation views.",
+  "permissions": ["scripting", "storage"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["apply.js", "upgrade.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

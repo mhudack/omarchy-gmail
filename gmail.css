@@ -1,0 +1,264 @@
+/* Declutter Gmail. Gmail's class names are obfuscated, so where it has a
+ * stable aria-label or role this matches on that instead. Selectors were
+ * checked against Gmail on 2026-11-10; if something reappears, Gmail has
+ * probably renamed the class. */
+
+/* Left menu (Compose, Inbox, labels). Compose lives here: press "c". */
+div.aeN,
+div[role="navigation"]:has(a[href$="#inbox"]) {
+  display: none !important;
+}
+
+/* Right rail: Calendar, Keep, Tasks, Contacts, add-ons */
+div.bAw:has(> [role="complementary"][aria-label="Side panel"]),
+[role="complementary"][aria-label="Side panel"] {
+  display: none !important;
+}
+
+/* Header: chat status / notification settings chip ("Status: Active") */
+[role="button"][aria-label^="Status:"] {
+  display: none !important;
+}
+
+/* Header: Studio */
+:has(> [role="button"][aria-label="Studio"]),
+[role="button"][aria-label="Studio"] {
+  display: none !important;
+}
+
+/* Header: Ask Gemini, including the box that keeps its sparkle animation */
+div.Zmxtcf:has(button[aria-label="Ask Gemini"]),
+button[aria-label="Ask Gemini"] {
+  display: none !important;
+}
+
+/* Header: "Upgrade" (Google One / AI plan) button on personal accounts.
+ * Not checked against the live page; upgrade.js is the fallback that matches
+ * the button by its text. */
+header#gb a[href*="one.google.com"],
+:is(a, button, [role="button"])[aria-label^="Upgrade"]:not([role="main"] *),
+:is(a, button, [role="button"])[data-tooltip^="Upgrade"]:not([role="main"] *) {
+  display: none !important;
+}
+
+/* Header: crop the multicolor "M" off the logo, keeping the wordmark. The
+ * logo is one image, so show only its right-hand part. */
+a[aria-label="Gmail"] > img {
+  width: 31px !important;
+  height: 18px !important;
+  object-fit: cover !important;
+  object-position: right center !important;
+}
+
+/* Header: the organization logo ("Google") beside the profile photo, and
+ * the outlined pill around them, leaving just the photo */
+div[role="button"]:has(a[aria-label^="Google Account"]) > div:not(:has(a)):has(img) {
+  display: none !important;
+}
+
+div[role="button"]:has(a[aria-label^="Google Account"]) {
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-color: transparent !important;
+  background: none !important;
+}
+
+/* Footer: storage, Terms, Program Policies, last account activity */
+div.aeG,
+[role="contentinfo"]:has(a[href*="program_policies"]) {
+  display: none !important;
+}
+
+/* Open message: Gemini "AI Overview" summary at the top of a thread */
+div.eJPjde:has(div.CHBOjb) {
+  display: none !important;
+}
+
+/* Open message: emoji reaction buttons */
+[aria-label="Add reaction"] {
+  display: none !important;
+}
+
+/* Open message: the Reply / Reply all / Forward / Share in chat rail.
+ * The reply arrow in each message header still works, as do r, a and f. */
+div.amr,
+div.amn {
+  display: none !important;
+}
+
+/* Compact header: 24px instead of 64px. The bar is the header child that
+ * holds the search form; its other child is a hidden row that must keep its
+ * own height. Display is never forced, so buttons Gmail hides stay hidden. */
+header#gb {
+  height: 24px !important;
+  min-height: 24px !important;
+  overflow: visible !important;
+}
+
+header#gb > div:has(form[role="search"]) {
+  height: 24px !important;
+  padding: 0 6px !important;
+  align-items: center !important;
+}
+
+header#gb > div:has(form[role="search"]) > div {
+  height: 24px !important;
+  align-items: center !important;
+}
+
+/* Header icon buttons: menu, support, settings, apps, account */
+header#gb > div:has(form[role="search"]) [role="button"],
+header#gb > div:has(form[role="search"]) a[role="button"] {
+  height: 22px !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+header#gb > div:has(form[role="search"]) [role="button"] svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+header#gb > div:has(form[role="search"]) a[aria-label="Gmail"] {
+  height: 22px !important;
+}
+
+header#gb > div:has(form[role="search"]) div:has(> div > a[aria-label="Gmail"]) {
+  top: 0 !important;
+  padding: 0 !important;
+}
+
+header#gb > div:has(form[role="search"]) img.gbii {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+header#gb > div:has(form[role="search"]) div[role="button"]:has(a[aria-label^="Google Account"]) {
+  height: 22px !important;
+}
+
+/* Search box: 22px pill. Its ::before is the background and normally sits
+ * in the flow, so it is pinned behind the box; the input's table cells
+ * align to the top so the text isn't pushed down. */
+header#gb > div:has(form[role="search"]) div:has(> form[role="search"]) {
+  height: 22px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"] {
+  height: 22px !important;
+  min-height: 22px !important;
+  border-radius: 11px !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"]::before {
+  position: absolute !important;
+  inset: 0 !important;
+  height: auto !important;
+  border-radius: 11px !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"] > div {
+  position: relative !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"] div,
+header#gb > div:has(form[role="search"]) form[role="search"] table {
+  max-height: 22px !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"] td {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  vertical-align: top !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"] input {
+  font-size: 13px !important;
+  height: 22px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"] button {
+  height: 22px !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  padding: 0 !important;
+}
+
+header#gb > div:has(form[role="search"]) form[role="search"] button svg {
+  display: block !important;
+  position: static !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 3px auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-sizing: content-box !important;
+}
+
+/* Dark compose window. Gmail's dark theme leaves the compose popup white,
+ * so flip its colors: invert turns white to black and dark text to light,
+ * and the hue rotation puts colors back (Send stays blue). Photos and emoji
+ * are flipped a second time so they look normal. The popup is matched by
+ * its subject field, which has a stable name. Mail is sent unchanged; this
+ * only affects how the window is drawn. Not checked against the live page. */
+div[role="dialog"]:has(input[name="subjectbox"]) {
+  filter: invert(1) hue-rotate(180deg) !important;
+  color-scheme: light !important;
+}
+
+div[role="dialog"]:has(input[name="subjectbox"]) :is(img, video, picture) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Dark conversation view. Gmail's dark theme leaves an open conversation
+ * white: the subject, the sender rows, earlier messages in the thread and
+ * the content of each email. The whole view (the role="main" area, when it
+ * holds a message body, div.a3s) is given a white background and then
+ * flipped the same way as the compose window, so white becomes black, dark
+ * text becomes light and colors keep their hue. The inbox list is also
+ * role="main" but holds no message body, so it is left alone.
+ *
+ * Each message body is first given a white background and dark text, so
+ * emails start from the same place whatever Gmail's theme does. Photos,
+ * avatars and pictures in emails are flipped back so they look normal;
+ * Gmail's own icons are blank images (cleardot) with the icon drawn as a
+ * background, so those stay flipped and show light. Links that don't set
+ * their own color get the standard blue, which comes out light blue.
+ * Not checked against the live page. */
+div[role="main"]:has(div.a3s) {
+  background-color: #fff !important;
+  filter: invert(1) hue-rotate(180deg) !important;
+  color-scheme: light !important;
+}
+
+div[role="main"]:has(div.a3s) :is(img:not([src*="cleardot"]), video, picture) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+div.a3s {
+  background-color: #fff !important;
+  color: #202124 !important;
+}
+
+div.a3s a:not([style*="color"]):not(:has(font[color])) {
+  color: #1155cc !important;
+}
+
+/* A message body shown outside the main area (a conversation opened in its
+ * own window, say) is flipped by itself. */
+div.a3s:not(div[role="main"] *) {
+  filter: invert(1) hue-rotate(180deg) !important;
+  color-scheme: light !important;
+}
+
+div.a3s:not(div[role="main"] *) :is(img, video, picture) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
